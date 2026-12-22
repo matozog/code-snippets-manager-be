@@ -2,9 +2,11 @@ package com.snippets.manager.snippetsmanager.services;
 
 import com.snippets.manager.snippetsmanager.models.AppUser;
 import com.snippets.manager.snippetsmanager.repositories.AppUserRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.util.Objects;
 
@@ -12,9 +14,14 @@ import java.util.Objects;
 public class AppUserService {
 
     private final AppUserRepository appUserRepository;
+    private final ApplicationEventPublisher eventPublisher;
+    private final TransactionTemplate transactionTemplate;
 
-    public AppUserService(AppUserRepository appUserRepository) {
+    public AppUserService(AppUserRepository appUserRepository, ApplicationEventPublisher eventPublisher,
+                          TransactionTemplate transactionTemplate) {
         this.appUserRepository = appUserRepository;
+        this.eventPublisher = eventPublisher;
+        this.transactionTemplate = transactionTemplate;
     }
 
     /**
@@ -38,7 +45,13 @@ public class AppUserService {
         AppUser user = new AppUser();
         user.setGoogleSub(googleSub);
         try {
-            return appUserRepository.save(user);
+            // one transaction, so parallel requests never see the user without the data created by event listeners;
+            // it ends before the catch block, because PostgreSQL rejects queries in a failed transaction
+            return transactionTemplate.execute(status -> {
+                AppUser created = appUserRepository.save(user);
+                eventPublisher.publishEvent(new UserCreatedEvent(created));
+                return created;
+            });
         } catch (DataIntegrityViolationException e) {
             // parallel first requests of the same user: another request has just created it
             return appUserRepository.findByGoogleSub(googleSub).orElseThrow(() -> e);

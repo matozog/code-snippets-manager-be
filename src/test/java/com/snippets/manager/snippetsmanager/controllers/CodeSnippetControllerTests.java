@@ -64,6 +64,13 @@ class CodeSnippetControllerTests {
     }
 
     @Test
+    void newUserGetsNoSampleSnippetsWhenDisabled() throws Exception {
+        mockMvc.perform(get(SNIPPETS_URL).with(user("google-sub-ivan", "ivan@example.com", "Ivan")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
     void firstRequestCreatesUserAndLaterRequestsUpdateProfile() throws Exception {
         mockMvc.perform(get(SNIPPETS_URL).with(user("google-sub-carol", "carol@example.com", "Carol")))
                 .andExpect(status().isOk());
