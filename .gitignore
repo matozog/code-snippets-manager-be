@@ -33,3 +33,9 @@ build/
 
 ## DB
 *.db
+
+### Local secrets ###
+.env
+.env.*
+!.env.example
+application-local.properties
