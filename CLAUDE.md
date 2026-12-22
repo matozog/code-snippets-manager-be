@@ -21,6 +21,7 @@ GOOGLE_CLIENT_ID=<client-id>.apps.googleusercontent.com ./mvnw spring-boot:run -
 - API: http://localhost:8090 (inny port: zmienna `PORT`), Swagger UI: `/swagger-ui/index.html` (tylko profil `dev`).
 - Bez `GOOGLE_CLIENT_ID` aplikacja nie wystartuje.
 - Baza z profilu `dev` działa dalej po zatrzymaniu aplikacji. `docker compose down -v` usuwa ją razem z danymi.
+- Każdy nowy użytkownik, także na produkcji, dostaje przy pierwszym zalogowaniu przykładowe snippety z tagiem `Example` (`SampleDataSeeder`, `src/main/resources/samples/sample-snippets.json`). Wyłącza to `app.sample-snippets.enabled=false`; tak jest w testach.
 
 Testy (w PowerShell `.\mvnw.cmd` zamiast `./mvnw`):
 
@@ -42,7 +43,7 @@ Pakiet `com.snippets.manager.snippetsmanager`:
 - `dto` – rekordy `*Request` i `*Response`; ograniczenia walidacji z własnym komunikatem.
 - `mappers` – statyczne metody mapujące encje i DTO.
 - `security` – uwierzytelnianie i CORS.
-- `config` – konfiguracja MVC.
+- `config` – konfiguracja MVC i przykładowe snippety dla nowych użytkowników.
 - `exception` – wyjątki domenowe i obsługa błędów.
 
 Zasady:

@@ -23,6 +23,12 @@ Without `GOOGLE_CLIENT_ID` the application does not start.
 
 To remove the local database: `docker compose down -v`.
 
+## Sample snippets
+
+On the first sign-in every new user gets sample snippets tagged `Example`, locally and in production
+(`src/main/resources/samples/sample-snippets.json`). They are created only once, so deleted samples do not come back.
+Set `app.sample-snippets.enabled=false` in `application.properties` to turn this off.
+
 ## Tests
 
 ```bash

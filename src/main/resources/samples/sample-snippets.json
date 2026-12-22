@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Debounce",
+    "description": "Delays a call until the given time has passed since the last invocation.",
+    "content": "export function debounce<T extends unknown[]>(callback: (...args: T) => void, delay: number) {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n\n  return (...args: T) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => callback(...args), delay);\n  };\n}",
+    "favorite": true,
+    "programmingLanguage": "typescript",
+    "type": "Function",
+    "addedFrom": "Work",
+    "tags": [
+      {
+        "name": "Example"
+      },
+      {
+        "name": "frontend"
+      },
+      {
+        "name": "performance"
+      }
+    ]
+  },
+  {
+    "name": "useLocalStorage",
+    "description": "React hook that keeps state in local storage.",
+    "content": "import { useEffect, useState } from 'react';\n\nexport function useLocalStorage<T>(key: string, initialValue: T) {\n  const [value, setValue] = useState<T>(() => {\n    const stored = localStorage.getItem(key);\n    return stored === null ? initialValue : JSON.parse(stored);\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue] as const;\n}",
+    "favorite": false,
+    "programmingLanguage": "typescript",
+    "type": "Hook",
+    "addedFrom": "Home",
+    "tags": [
+      {
+        "name": "Example"
+      },
+      {
+        "name": "frontend"
+      },
+      {
+        "name": "react"
+      }
+    ]
+  },
+  {
+    "name": "Group by with counting",
+    "description": "Counts stream elements per key.",
+    "content": "Map<String, Long> countByLanguage = snippets.stream()\n        .collect(Collectors.groupingBy(Snippet::language, Collectors.counting()));",
+    "favorite": false,
+    "programmingLanguage": "java",
+    "type": "Function",
+    "addedFrom": "Work",
+    "tags": [
+      {
+        "name": "Example"
+      },
+      {
+        "name": "backend"
+      },
+      {
+        "name": "collections"
+      }
+    ]
+  },
+  {
+    "name": "Find duplicate rows",
+    "description": "Lists values that occur more than once in a column.",
+    "content": "select email, count(*) as occurrences\nfrom customer\ngroup by email\nhaving count(*) > 1\norder by occurrences desc;",
+    "favorite": true,
+    "programmingLanguage": "sql",
+    "type": "Query",
+    "addedFrom": "Work",
+    "tags": [
+      {
+        "name": "Example"
+      },
+      {
+        "name": "backend"
+      },
+      {
+        "name": "database"
+      }
+    ]
+  },
+  {
+    "name": "Delete merged git branches",
+    "description": "Removes local branches already merged into main, except main and develop.",
+    "content": "git branch --merged main --format='%(refname:short)' \\\n  | grep -vxE 'main|develop' \\\n  | xargs -r git branch -d",
+    "favorite": false,
+    "programmingLanguage": "bash",
+    "type": "Script",
+    "addedFrom": "Home",
+    "tags": [
+      {
+        "name": "Example"
+      },
+      {
+        "name": "git"
+      },
+      {
+        "name": "cli"
+      }
+    ]
+  },
+  {
+    "name": "Center content with grid",
+    "description": "Centers a child element horizontally and vertically.",
+    "content": ".container {\n  display: grid;\n  place-items: center;\n  min-height: 100vh;\n}",
+    "favorite": false,
+    "programmingLanguage": "css",
+    "type": "Style",
+    "addedFrom": "Home",
+    "tags": [
+      {
+        "name": "Example"
+      },
+      {
+        "name": "frontend"
+      },
+      {
+        "name": "layout"
+      }
+    ]
+  }
+]
